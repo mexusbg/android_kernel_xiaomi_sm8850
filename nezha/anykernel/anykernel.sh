@@ -154,3 +154,19 @@ fi;
 
 flash_boot; # kernel only, no ramdisk repack
 ## end boot install
+
+### Build stamp (identity-neutral)
+# Record which build this is in a FILE, never in the kernel version: uname,
+# /proc/version and config.gz stay byte-identical to stock (module vermagic
+# depends on uname, and the whole point is to be indistinguishable). /data is
+# mounted when flashing live (KSU manager / Kernel Flasher); in recovery it may
+# not be, so this is best-effort and never fails the flash. Read it any time
+# with: cat /data/adb/nezha_build
+if [ -f "$AKHOME/nezha-build" ]; then
+  if mkdir -p /data/adb 2>/dev/null && cp -f "$AKHOME/nezha-build" /data/adb/nezha_build 2>/dev/null; then
+    chmod 600 /data/adb/nezha_build 2>/dev/null;
+    ui_print " " "Build stamp -> /data/adb/nezha_build";
+  else
+    ui_print " " "Build stamp: /data not writable here; flash live to record it";
+  fi;
+fi;

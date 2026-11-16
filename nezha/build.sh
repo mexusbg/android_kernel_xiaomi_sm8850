@@ -167,6 +167,16 @@ for t in busybox magiskboot; do
     || die "AK3 tools/$t is not aarch64 (device is 64-bit-only); put an arm64 build in $AK3_SRC/tools"
 done
 printf '%s\n' "$STOCK_RELEASE" > "$WORK/nezha-stock-release"   # firmware guard
+# Build stamp: installed to /data/adb/nezha_build by the flasher so you can tell
+# which build is on, WITHOUT touching uname/vermagic/identity (stays stock).
+KSU_REV="$(git -C "$SRC/KernelSU" rev-parse --short=12 HEAD 2>/dev/null || cat "$SRC/KERNELSU_VERSION.txt" 2>/dev/null || echo unknown)"
+{
+  echo "kernel     $STOCK_RELEASE"
+  echo "build      $COMMIT  ($STAMP)"
+  echo "kernelsu   $KSU_REV"
+  echo "firmware   $STOCK_FW"
+  echo "source     mexusbg/android_kernel_xiaomi_sm8850 @ $COMMIT"
+} > "$WORK/nezha-build"
 mkdir -p "$DIST"
 ZIP="$DIST/nezha-kernel-$COMMIT-$STAMP.zip"   # generic name; stock identity is inside (nezha-stock-release + config.gz), not the filename
 (cd "$WORK" && zip -qr9 "$ZIP" . -x '.*')
