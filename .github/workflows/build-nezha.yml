@@ -37,11 +37,11 @@ jobs:
           path: nezha-kernel
           fetch-depth: 1
 
-      - name: Checkout KernelSU (our selinux branch)
+      - name: Checkout KernelSU (BakaSU upstream)
         uses: actions/checkout@v4
         with:
           repository: mexusbg/BakaSU
-          ref: selinux-timing-3936-413
+          ref: nezha-upstream
           path: nezha-kernel/KernelSU
           fetch-depth: 1
 
@@ -155,7 +155,7 @@ jobs:
             '' \
             '- uname / /proc/version / config.gz byte-identical to OS4.0.1.0.XPAEUXM' \
             '- Per-module KMI CRC gate: PASS against the stock vendor/system modules' \
-            '- KernelSU (BakaSU) with selinux_hide #3936 + 413 timing fix' \
+            '- KernelSU (BakaSU upstream) with selinux_hide #3936/#3981/#3969 timing fixes' \
             '- Built-in hma-uidfake UID-existence hook (CONFIG_HMA_UIDFAKE); pair with the hma-uidfake-feeder module' \
             '' \
             'Flash the AnyKernel3 zip from the BakaSU / KernelSU / Magisk manager or a kernel flasher. The device is 64-bit-only.' \

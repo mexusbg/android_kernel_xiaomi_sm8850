@@ -24,10 +24,12 @@ The stock identity is described by a profile under `nezha/stock/<fw>/`
 - **KMI-matched.** `gendwarfksyms --stable` keeps every exported CRC equal to
   stock, so `vendor_dlkm` / `system_dlkm` modules load (wifi/modem/audio intact).
 - **BakaSU** (KernelSU-family root with manual hooks).
-- **selinux_hide**, one-pass policy parsing (KernelSU PR
-  [#3936](https://github.com/tiann/KernelSU/pull/3936)) plus an app-zygote
-  `attr/current` timing-side-channel reduction, so SELinux-oracle detectors stop
-  flagging the backup-policy parse.
+- **selinux_hide** from upstream BakaSU: one-pass policy parsing
+  ([#3936](https://github.com/tiann/KernelSU/pull/3936)), single-parse
+  `setprocattr` ([#3981](https://github.com/tiann/KernelSU/pull/3981)) and
+  original-type marking instead of a symtab search
+  ([#3969](https://github.com/tiann/KernelSU/pull/3969)), so SELinux-oracle and
+  app-zygote `attr/current` timing detectors stop flagging the backup policy.
 - **hma-uidfake, built in** (`CONFIG_HMA_UIDFAKE`): a kernel-side UID-existence
   guard (getpriority / ioprio / setuid tagging). No module artifact, no ABI
   profile matching — it loads at boot and is a pass-through no-op until fed a
